@@ -1,0 +1,31 @@
+name: Import verified DZ Discover V3
+on:
+  push:
+    paths:
+      - .github/workflows/import-source.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract the source
+        run: |
+          set -euo pipefail
+          echo '91a5177fcb267c32ced02c4b1f67633328c640203026e65854782e8f134875f5  source-import.zip' | sha256sum --check
+          unzip -q source-import.zip
+          test -f package.json
+          test -f package-lock.json
+          test -f app/page.tsx
+          test -f public/photos/dunes.webp
+      - name: Publish source tree to main
+        run: |
+          set -euo pipefail
+          git rm source-import.zip
+          git add -A
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import tested DZ Discover V3 source (1eb95c1)'
+          git push origin HEAD:main

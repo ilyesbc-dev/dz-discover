@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,wilayas} from '../lib/catalog.ts';
+import {defaults,generate,estimate,reorder,distance} from '../lib/planner.ts';
+test('catalog IDs are unique and coordinates fit Algeria',()=>{assert.equal(new Set(catalog.map(d=>d.id)).size,catalog.length);assert.equal(wilayas.length,69);for(const d of catalog){assert.ok(d.lat>=18&&d.lat<=38);assert.ok(d.lng>=-9&&d.lng<=12);assert.ok(wilayas[d.wilaya-1]);}});
+test('budget includes accommodation, food, activity and transport',()=>assert.deepEqual(estimate(defaults),{hotel:24000,food:22000,activity:10000,transport:20000,total:76000}));
+test('one day has no overnight cost',()=>assert.equal(estimate({...defaults,days:1}).hotel,0));
+test('planner produces valid sequential stops',()=>{const p=generate(defaults,catalog);assert.equal(p.stops.length,5);assert.equal(p.stops[0].id,'algiers');assert.deepEqual(p.stops.map(s=>s.day),[1,2,3,4,5]);for(const s of p.stops)assert.ok(catalog.some(d=>d.id===s.id));});
+test('invalid trip values rejected',()=>{for(const c of [{days:0},{days:22},{travelers:0},{start:'unknown'},{room:-1},{budget:Infinity}])assert.throws(()=>generate({...defaults,...c},catalog));});
+test('user-selected destinations constrain route',()=>{const p=generate({...defaults,preferred:['tipaza']},catalog);assert.ok(p.stops.every(s=>['algiers','tipaza'].includes(s.id)));assert.ok(p.stops.some(s=>s.id==='tipaza'));});
+test('long last-day transfers are not inserted',()=>{const p=generate({...defaults,days:2,preferred:['djanet']},catalog);assert.deepEqual(p.stops.map(s=>s.id),['algiers','algiers']);assert.deepEqual(p.unassigned,['djanet']);});
+test('reordering maintains sequential days and recalculates distance',()=>{const p=generate(defaults,catalog);const r=reorder(p,0,1,catalog);assert.equal(r.stops[1].id,p.stops[0].id);assert.equal(r.stops[0].distance,0);assert.deepEqual(r.stops.map(s=>s.day),[1,2,3,4,5]);});
+test('distance symmetric and zero for same place',()=>{assert.equal(distance(catalog[0],catalog[0]),0);assert.equal(distance(catalog[0],catalog[1]),distance(catalog[1],catalog[0]));});

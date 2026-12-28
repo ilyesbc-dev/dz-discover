@@ -1,0 +1,7 @@
+'use client';
+import Link from 'next/link';
+import {Heart,ArrowRight,Trash2} from 'lucide-react';
+import {useApp} from '../../components/provider';
+import {catalog} from '../../lib/catalog';
+import {DestinationCard} from '../../components/cards';
+export default function Saved(){const {t,favorites,plans,removePlan,notice}=useApp();return <main className="section page"><div className="page-heading"><span className="eyebrow">YOUR COLLECTION</span><h1>{t.saved}<em>.</em></h1><p>{t.favorites} & itineraries</p></div>{notice&&<p role="alert">{notice}</p>}<h2>{t.favorites}</h2>{favorites.length?<div className="explore-grid">{catalog.filter(d=>favorites.includes(d.id)).map(d=><DestinationCard key={d.id} d={d}/>)}</div>:<div className="empty-state"><Heart size={32}/><h3>{t.empty}</h3><Link href="/explore/" className="button dark">{t.browse}<ArrowRight size={17}/></Link></div>}<h2 className="section-title">Saved itineraries</h2>{plans.length?plans.map((p,i)=><div className="saved-plan" key={i}><div><h3>{p.config.days} days · {catalog.find(d=>d.id===p.config.start)?.name}</h3><p>{p.estimate.total.toLocaleString()} DZD · {p.config.travelers} travelers</p><ol>{p.stops.map(s=><li key={s.day}>{catalog.find(d=>d.id===s.id)?.name}</li>)}</ol></div><button className="icon-button" aria-label="Remove itinerary" onClick={()=>removePlan(i)}><Trash2/></button></div>):<p>{t.empty}</p>}<Link className="text-link" href="/planner/">{t.build}<ArrowRight size={18}/></Link></main>}

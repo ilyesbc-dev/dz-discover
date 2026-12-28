@@ -1,0 +1,145 @@
+{
+  "hero": {
+    "title": "Algerian Desert.jpg",
+    "artist": "AliMehaoudi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Algerian_Desert.jpg",
+    "location": "Algerian Sahara",
+    "lat": null,
+    "lng": null
+  },
+  "algiers": {
+    "title": "La_baie_d'Alger_(cropped).jpg",
+    "artist": "Manini row",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:La_baie_d%27Alger_(cropped).jpg",
+    "location": "Algiers",
+    "lat": 36.7325,
+    "lng": 3.08722222
+  },
+  "constantine": {
+    "title": "جسر سيدي مسيد أو قنطرة السبيطار.JPG",
+    "artist": "Aziza Kharouaâ",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%B3%D8%B1_%D8%B3%D9%8A%D8%AF%D9%8A_%D9%85%D8%B3%D9%8A%D8%AF_%D8%A3%D9%88_%D9%82%D9%86%D8%B7%D8%B1%D8%A9_%D8%A7%D9%84%D8%B3%D8%A8%D9%8A%D8%B7%D8%A7%D8%B1.JPG",
+    "location": "Constantine, Algeria",
+    "lat": 36.35,
+    "lng": 6.6
+  },
+  "bejaia": {
+    "title": "Béjaïa_brise_de_mer.jpg",
+    "artist": "khodja SE",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A9ja%C3%AFa_brise_de_mer.jpg",
+    "location": "Béjaïa",
+    "lat": 36.75111111,
+    "lng": 5.06416667
+  },
+  "skikda": {
+    "title": "Port_de_stora(skikda).jpg",
+    "artist": "Dinatae13",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_de_stora(skikda).jpg",
+    "location": "Skikda",
+    "lat": 36.86666667,
+    "lng": 6.9
+  },
+  "oran": {
+    "title": "Oran Santa Cruz.JPG",
+    "artist": "Photographer and original uploader was Mecifi at fr.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Oran_Santa_Cruz.JPG",
+    "location": "oran"
+  },
+  "tlemcen": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "tipaza": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "ghardaia": {
+    "title": "Panoramic view of Ksar Ghardaïa, Algeria 2006.jpg",
+    "artist": "Addounya",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Ksar_Gharda%C3%AFa%2C_Algeria_2006.jpg",
+    "location": "Ghardaïa, M’Zab Valley"
+  },
+  "djanet": {
+    "title": "Djanet la perle du desert algerienne.jpg",
+    "artist": "Amindjanet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Djanet_la_perle_du_desert_algerienne.jpg",
+    "location": "djanet"
+  },
+  "tamanrasset": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "timimoun": {
+    "title": "Désert à Timimoun, Adrar, Algérie.jpg",
+    "artist": "Hakou Elarabi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%A9sert_%C3%A0_Timimoun,_Adrar,_Alg%C3%A9rie.jpg",
+    "location": "timimoun"
+  },
+  "tassili": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "timgad": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "djemila": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "couscous": {
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  "casbah": {
+    "title": "AlgerCasbah.jpg",
+    "artist": "toufik Lerari",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:AlgerCasbah.jpg",
+    "location": "Kasbah of Algiers"
+  },
+  "tadrart": {
+    "title": "Djanet la tadrarte.JPG",
+    "artist": "Hamdanmourad",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Djanet_la_tadrarte.JPG",
+    "location": "Tadrart Rouge, Djanet"
+  },
+  "dunes": {
+    "title": "Dunes Moul N'aga.jpg",
+    "artist": "Naetoru",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunes_Moul_N%27aga.jpg",
+    "location": "Moul N’aga, Tadrart Rouge"
+  },
+  "capcarbon": {
+    "title": "Cap Carbon in Bejaia.jpg",
+    "artist": "CastielSagan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cap_Carbon_in_Bejaia.jpg",
+    "location": "Cap Carbon, Béjaïa"
+  },
+  "djurdjura": {
+    "title": "Les Montagnes du Djurdjura.jpg",
+    "artist": "Mbrchd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Les_Montagnes_du_Djurdjura.jpg",
+    "location": "Djurdjura, Kabylia"
+  }
+}

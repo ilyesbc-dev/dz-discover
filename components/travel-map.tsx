@@ -1,0 +1,14 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import type { Destination } from '../lib/catalog';
+import { titleFor } from '../lib/catalog';
+import {useApp} from './provider';
+import 'leaflet/dist/leaflet.css';
+import type {Map as LeafletMap,LayerGroup} from 'leaflet';
+export default function TravelMap({destinations,selected,onSelect,route=[],fitOverview=false}:{destinations:Destination[];selected?:string;onSelect?:(id:string)=>void;route?:string[];fitOverview?:boolean}){const {lang}=useApp(),el=useRef<HTMLDivElement>(null),map=useRef<LeafletMap|null>(null),layer=useRef<LayerGroup|null>(null),[loaded,Lset]=useState(false);const selectRef=useRef(onSelect);selectRef.current=onSelect;
+ useEffect(()=>{let active=true;let local:LeafletMap|null=null;import('leaflet').then(async L=>{if(!active||!el.current)return;local=L.map(el.current,{zoomControl:true,attributionControl:true,scrollWheelZoom:false,minZoom:3,maxZoom:10}).setView([28.1,2.7],5);map.current=local;local.attributionControl.addAttribution('Natural Earth (public domain) · simplified boundaries');try{const geo=await fetch('/africa.geojson').then(r=>r.json());if(!active)return;L.geoJSON(geo,{style:f=>({color:f?.properties?.name==='Algeria'?'#78917b':'#b8b9a5',weight:1.2,fillColor:f?.properties?.name==='Algeria'?'#b3c9ae':'#eae4d4',fillOpacity:1})}).addTo(local);local.fitBounds([[18.9,-8.7],[37.2,12.1]],{padding:[16,16]});}catch{}layer.current=L.layerGroup().addTo(local);Lset(true)});return()=>{active=false;local?.remove();map.current=null;layer.current=null}},[]);
+ useEffect(()=>{if(!loaded||!map.current||!layer.current)return;let active=true;import('leaflet').then(L=>{if(!active||!map.current||!layer.current)return;const group=layer.current;group.clearLayers();const routes=route.map(id=>destinations.find(d=>d.id===id)).filter((d):d is Destination=>!!d);if(routes.length>1)L.polyline(routes.map(d=>[d.lat,d.lng]),{color:'#b65e43',weight:3,dashArray:'7 7'}).addTo(group);
+ for(const d of destinations){const icon=L.divIcon({className:'leaflet-custom-marker',html:'<span class="map-dot '+(selected===d.id?'map-selected':'')+'"></span>',iconSize:[20,20],iconAnchor:[10,10]});const marker=L.marker([d.lat,d.lng],{icon,title:titleFor(d,lang),keyboard:true}).addTo(group);const label=document.createElement('span');label.textContent=titleFor(d,lang);marker.bindTooltip(label,{direction:'top',offset:[0,-10]});marker.on('click',()=>selectRef.current?.(d.id))}
+ if(selected&&!fitOverview){const d=destinations.find(x=>x.id===selected);if(d)map.current.panTo([d.lat,d.lng],{animate:true})}
+ });return()=>{active=false}},[loaded,destinations,selected,route,lang,fitOverview]);
+ return <div className="map-shell"><div className="travel-map" ref={el} aria-label="Interactive map of Algeria"/><span className="map-disclaimer">Generalized geographic boundaries · not for navigation</span></div>}
